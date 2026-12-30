@@ -1,0 +1,105 @@
+import json
+import os
+
+from dotenv import load_dotenv
+from groq import Groq
+
+from tools import TOOL_SCHEMAS, run_tool
+
+
+load_dotenv()
+
+client = Groq(
+    api_key=os.getenv("GROQ_API_KEY")
+)
+
+MODEL = "openai/gpt-oss-20b"
+
+
+SYSTEM_PROMPT = """You are an AI Academic Advisor for BSCS and BSIT students.
+
+Work step by step and use tools instead of guessing.
+
+1. Read the saved profile first.
+2. Save any new details the student shares.
+3. Use the calculator for GPA questions and the course tool for course advice.
+4. Check the handbook before stating any university rule.
+
+If important information is missing, ask for it.
+Never invent courses or rules.
+
+End with a short, clear action plan.
+"""
+
+
+def run_agent(question, history, student_id):
+
+    messages = [
+        {
+            "role": "system",
+            "content": SYSTEM_PROMPT
+        }
+    ]
+
+    messages += history[-6:]
+
+    messages.append({
+        "role": "user",
+        "content": question
+    })
+
+    steps = []
+
+    for _ in range(8):
+
+        reply = client.chat.completions.create(
+            model=MODEL,
+            messages=messages,
+            tools=TOOL_SCHEMAS,
+            temperature=0.2
+        ).choices[0].message
+
+        if not reply.tool_calls:
+            return reply.content, steps
+
+        messages.append({
+            "role": "assistant",
+            "content": reply.content or "",
+            "tool_calls": [
+                {
+                    "id": t.id,
+                    "type": "function",
+                    "function": {
+                        "name": t.function.name,
+                        "arguments": t.function.arguments
+                    }
+                }
+                for t in reply.tool_calls
+            ]
+        })
+
+        for call in reply.tool_calls:
+
+            args = json.loads(
+                call.function.arguments or "{}"
+            )
+
+            result = run_tool(
+                call.function.name,
+                args,
+                student_id
+            )
+
+            steps.append({
+                "tool": call.function.name,
+                "input": args,
+                "output": result
+            })
+
+            messages.append({
+                "role": "tool",
+                "tool_call_id": call.id,
+                "content": json.dumps(result)
+            })
+
+    return "I could not finish this task. Please ask a simpler question.", steps

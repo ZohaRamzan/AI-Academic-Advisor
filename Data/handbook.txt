@@ -1,0 +1,13 @@
+CREDIT HOURS: A student normally takes 15 to 18 credit hours in a semester. The maximum is 21 credit hours, allowed only with a CGPA of 3.50 or above.
+
+PROBATION: A student whose CGPA is below 2.00 is placed on academic probation. A student on probation can register for at most 12 credit hours.
+
+PREREQUISITES: A student cannot register for a course until the prerequisite course has been passed.
+
+ATTENDANCE: A minimum of 75 percent attendance is required to sit in the final term examination.
+
+REPEATING COURSES: A course with grade F must be repeated. A course with grade D may be repeated to improve the CGPA.
+
+DEGREE REQUIREMENT: A student needs at least 130 credit hours and a minimum CGPA of 2.00 to get the BS degree.
+
+CAREERS IN AI: Students interested in AI should be strong in programming, data structures, linear algebra and artificial intelligence.

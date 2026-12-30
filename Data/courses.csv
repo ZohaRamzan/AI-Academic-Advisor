@@ -1,0 +1,13 @@
+code,name,credits,prerequisite,semester,difficulty
+CS101,Programming Fundamentals,4,,1,medium
+MA101,Calculus,3,,1,hard
+EN101,English Composition,3,,1,easy
+CS102,Object Oriented Programming,4,CS101,2,medium
+MA102,Linear Algebra,3,MA101,2,medium
+CS103,Discrete Structures,3,,2,medium
+CS201,Data Structures,4,CS102,3,hard
+CS202,Database Systems,4,CS102,4,medium
+CS203,Computer Networks,3,CS101,4,medium
+CS301,Operating Systems,4,CS201,5,hard
+CS302,Artificial Intelligence,3,CS201,5,medium
+CS303,Software Engineering,3,CS102,5,easy

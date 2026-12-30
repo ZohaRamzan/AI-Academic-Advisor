@@ -1,0 +1,24 @@
+venv/
+.env
+__pycache__/
+*.pyc
+memory.db
+# Visual Studio temporary files
+.vs/
+
+# VS Code
+.vscode/
+
+# Virtual environment
+venv/
+.venv/
+
+# API keys
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database
+*.db
