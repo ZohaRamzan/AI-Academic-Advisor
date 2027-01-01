@@ -1,6 +1,7 @@
 import streamlit as st
 
 import memory
+from auth import require_login
 from agent import run_agent
 from tools import COURSES, calculate_required_gpa, degree_progress, to_codes
 import pandas as pd
@@ -9,14 +10,7 @@ st.set_page_config(page_title="AI Academic Advisor", page_icon="🎓")
 st.title("🎓 AI Academic Advisor")
 st.caption("Your personal AI-powered academic assistant")
 
-student_id = st.sidebar.text_input("Your roll number", "demo-student").strip()
-if not student_id:
-    st.info("Enter your roll number in the sidebar to start.")
-    st.stop()
-
-if st.session_state.get("student_id") != student_id:
-    st.session_state.student_id = student_id
-    st.session_state.history = []
+student_id = require_login()
 
 for message in st.session_state.history:
     st.chat_message(message["role"]).write(message["content"])
