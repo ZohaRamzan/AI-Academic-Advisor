@@ -1,8 +1,10 @@
+from pathlib import Path
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
-with open("Data/handbook.txt", encoding="utf-8") as f:
+with open(Path(__file__).parent / "Data" / "handbook.txt", encoding="utf-8") as f:
 
     chunks = [
         c.strip()

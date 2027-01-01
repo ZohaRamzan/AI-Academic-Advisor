@@ -36,6 +36,9 @@ Never use current_gpa or target_gpa.
 If important information is missing, ask for it.
 Never invent courses or rules.
 
+7. For degree completion questions, call degree_progress.
+8. You only help with academics. Politely decline other topics.
+
 End with a short, clear action plan.
 """
 
@@ -88,15 +91,12 @@ def run_agent(question, history, student_id):
 
         for call in reply.tool_calls:
 
-            args = json.loads(
-                call.function.arguments or "{}"
-            )
-
-            result = run_tool(
-                call.function.name,
-                args,
-                student_id
-            )
+            try:
+                args = json.loads(call.function.arguments or "{}") or {}
+                result = run_tool(call.function.name, args, student_id)
+            except json.JSONDecodeError:
+                args = {}
+                result = {"error": "Invalid arguments. Please call the tool again."}
 
             steps.append({
                 "tool": call.function.name,

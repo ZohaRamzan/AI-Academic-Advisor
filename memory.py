@@ -1,8 +1,9 @@
 import json
 import sqlite3
+from pathlib import Path
 
 
-DB = "memory.db"
+DB = Path(__file__).parent / "memory.db"
 
 
 def _connect():
