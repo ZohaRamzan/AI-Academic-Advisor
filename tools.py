@@ -96,9 +96,10 @@ TOOL_SCHEMAS = [
         []
     ),
 
-    _tool(
+   
+        _tool(
         "save_profile",
-        "Save details that the student has shared.",
+        "Save student details. Only include fields whose values are known. Never send null. Omit unknown fields.",
         {
             "current_cgpa": NUM,
             "completed_credits": NUM,
@@ -108,6 +109,7 @@ TOOL_SCHEMAS = [
         },
         []
     ),
+
 
     _tool(
         "calculate_required_gpa",
@@ -146,6 +148,7 @@ TOOL_SCHEMAS = [
 ]
 
 
+
 def run_tool(name, args, student_id):
 
     try:
@@ -156,7 +159,14 @@ def run_tool(name, args, student_id):
             }
 
         if name == "save_profile":
-            return memory.save_profile(student_id, args)
+
+            clean_args = {
+                key: value
+                for key, value in args.items()
+                if value is not None
+            }
+
+            return memory.save_profile(student_id, clean_args)
 
         if name == "calculate_required_gpa":
             return calculate_required_gpa(**args)
